@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root { --color-bg:#f8fafc; --color-surface:#ffffff; --color-text:#0f172a; --color-border:#e2e8f0; }
+  .dark { --color-bg:#020617; --color-surface:#0f172a; --color-text:#f8fafc; --color-border:#1e293b; }
+  body { @apply antialiased; background-color:var(--color-bg); color:var(--color-text); transition:background-color 0.3s,color 0.3s; }
+}
+@layer components {
+  .glass-card { @apply rounded-xl border backdrop-blur-sm; background-color:var(--color-surface); border-color:var(--color-border); box-shadow:0 1px 3px rgba(0,0,0,0.1); }
+  .dark .glass-card { box-shadow:0 1px 3px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.05); }
+}
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { @apply rounded-full bg-dark-300 dark:bg-dark-600; }
+input, textarea { font-family:'Menlo','Monaco','Courier New',monospace; }
